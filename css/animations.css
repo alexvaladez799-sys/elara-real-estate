@@ -1,0 +1,181 @@
+/* ============================================================
+   ELARA REAL ESTATE — Micro-interactions & Animation Utilities
+   ============================================================ */
+
+/* ── Gold shimmer on gold elements ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    var(--gold-light) 40%,
+    var(--gold) 60%,
+    var(--gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Nav link hover underline ── */
+@keyframes underlineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Card reveal stagger ── */
+.property-card { transition-delay: calc(var(--i, 0) * 0.08s); }
+
+/* ── Image pan on hover ── */
+@keyframes imgPan {
+  0%   { transform: scale(1) translateX(0); }
+  100% { transform: scale(1.06) translateX(-1%); }
+}
+
+/* ── Floating badge pulse ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+.agent__award { animation: float 4s ease-in-out infinite; }
+
+/* ── Gold dot loader ── */
+@keyframes dotBlink {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+/* ── Form focus pulse ── */
+@keyframes focusPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(201,169,110,0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(201,169,110,0); }
+  100% { box-shadow: 0 0 0 0 rgba(201,169,110,0); }
+}
+.form-input:focus { animation: focusPulse 0.6s ease-out; }
+
+/* ── Marquee pause on hover ── */
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+/* ── Testimonial card appear ── */
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Scroll progress bar ── */
+.scroll-progress {
+  transition: transform 0.05s linear;
+}
+
+/* ── Stats counter animation helpers ── */
+.stats__num,
+.agent__stat-num {
+  transition: color 0.3s;
+}
+
+/* ── Modal slide-in ── */
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Gallery thumb hover ── */
+.modal__thumb {
+  position: relative;
+}
+.modal__thumb::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.modal__thumb.active::after { opacity: 0; }
+
+/* ── Service card icon spin on hover ── */
+.service-card:hover .service-card__icon i {
+  animation: iconSpin 0.4s var(--ease-spring);
+}
+@keyframes iconSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(-10deg) scale(1.15); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* ── CTA button arrow bounce ── */
+.btn:hover i.fa-arrow-right {
+  animation: arrowBounce 0.5s var(--ease-spring);
+}
+@keyframes arrowBounce {
+  0%   { transform: translateX(0); }
+  40%  { transform: translateX(4px); }
+  70%  { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Property card reveal stagger ── */
+.property-card:nth-child(1).visible { transition-delay: 0s; }
+.property-card:nth-child(2).visible { transition-delay: 0.1s; }
+.property-card:nth-child(3).visible { transition-delay: 0.2s; }
+.property-card:nth-child(4).visible { transition-delay: 0.3s; }
+
+/* ── Mobile sticky slide up ── */
+@keyframes stickySlideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.mobile-sticky.visible {
+  animation: stickySlideUp 0.4s var(--ease-out) forwards;
+}
+
+/* ── Gold accent line draw ── */
+@keyframes lineDraw {
+  from { width: 0; }
+  to   { width: 48px; }
+}
+.agent__divider {
+  animation: lineDraw 0.8s 0.3s var(--ease-out) both;
+}
+.agent__content.visible .agent__divider {
+  animation: lineDraw 0.8s var(--ease-out) both;
+}
+
+/* ── Cursor ring scale ── */
+@keyframes cursorPing {
+  0%   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+/* ── Nav link stagger on mobile open ── */
+.mobile-menu__link {
+  opacity: 0; transform: translateX(20px);
+  transition: opacity 0.4s, transform 0.4s, color 0.2s, padding-left 0.3s;
+}
+.mobile-menu.open .mobile-menu__link:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.15s; }
+.mobile-menu.open .mobile-menu__link:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.2s; }
+.mobile-menu.open .mobile-menu__link:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.25s; }
+.mobile-menu.open .mobile-menu__link:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.3s; }
+.mobile-menu.open .mobile-menu__link:nth-child(5) { opacity: 1; transform: translateX(0); transition-delay: 0.35s; }
+
+/* ── Filter button ripple ── */
+.filter-btn { position: relative; overflow: hidden; }
+.filter-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(201,169,110,0.3) 0%, transparent 60%);
+  opacity: 0; transform: scale(0);
+  transition: transform 0.4s, opacity 0.4s;
+}
+.filter-btn:active::after { opacity: 1; transform: scale(2); }
+
+/* ── Testimonial dot transition ── */
+@keyframes dotExpand {
+  from { transform: scale(1); }
+  to   { transform: scale(1.4); }
+}

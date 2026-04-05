@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Victoria Lane — Los Angeles luxury real estate. Exceptional homes in Beverly Hills, Bel Air, Malibu, and beyond. Curated properties for those who demand the extraordinary." />
+  <title>Victoria Lane | Los Angeles Luxury Real Estate</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" />
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ── LOADER ── -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__logo">ELARA</div>
+      <div class="loader__tagline">LUXURY REAL ESTATE</div>
+      <div class="loader__bar"><div class="loader__progress"></div></div>
+    </div>
+  </div>
+
+  <!-- ── CURSOR ── -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <span class="cursor__label"></span>
+  </div>
+
+  <!-- ── NAVIGATION ── -->
+  <header class="nav" id="navbar" role="banner">
+    <div class="nav__container">
+
+      <!-- Logo -->
+      <a href="#home" class="nav__logo" aria-label="Elara Real Estate - Home">
+        <span class="nav__logo-main">ELARA</span>
+        <span class="nav__logo-sub">REAL ESTATE</span>
+      </a>
+
+      <!-- Desktop links -->
+      <nav class="nav__links" aria-label="Main navigation">
+        <a href="#properties" class="nav__link">Properties</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#services" class="nav__link">Services</a>
+        <a href="#testimonials" class="nav__link">Testimonials</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="nav__actions">
+        <a href="tel:+13105550190" class="nav__phone" aria-label="Call Victoria Lane">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+          <span>(310) 555-0190</span>
+        </a>
+        <a href="#contact" class="btn btn--gold btn--sm">Book Consultation</a>
+      </div>
+
+      <!-- Burger -->
+      <button class="nav__burger" id="navBurger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-menu__backdrop"></div>
+    <nav class="mobile-menu__panel">
+      <button class="mobile-menu__close" id="mobileClose" aria-label="Close menu">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="mobile-menu__logo">ELARA</div>
+      <ul class="mobile-menu__links" role="list">
+        <li><a href="#properties" class="mobile-menu__link">Properties</a></li>
+        <li><a href="#about" class="mobile-menu__link">About</a></li>
+        <li><a href="#services" class="mobile-menu__link">Services</a></li>
+        <li><a href="#testimonials" class="mobile-menu__link">Testimonials</a></li>
+        <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu__footer">
+        <a href="tel:+13105550190" class="mobile-menu__phone">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>(310) 555-0190
+        </a>
+        <a href="#contact" class="btn btn--gold btn--full">Book a Consultation</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <!-- Background -->
+    <div class="hero__bg" id="heroBg"
+         style="background-image: url('modern_luxury_front.png');"
+         aria-hidden="true">
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <!-- Content -->
+    <div class="hero__content">
+      <div class="hero__eyebrow reveal-fade">
+        <span class="hero__line" aria-hidden="true"></span>
+        LOS ANGELES LUXURY REAL ESTATE
+        <span class="hero__line" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="hero__title" id="heroTitle">
+        <span class="hero__title-line">WHERE PRESTIGE</span>
+        <span class="hero__title-line hero__title-line--italic">Meets Home</span>
+      </h1>
+
+      <p class="hero__sub reveal-up" style="transition-delay: 0.5s;">
+        Exceptional properties for those who demand the extraordinary.<br>
+        Beverly Hills · Bel Air · Malibu · Pacific Palisades
+      </p>
+
+      <div class="hero__actions reveal-up" style="transition-delay: 0.65s;">
+        <a href="#properties" class="btn btn--gold">
+          Explore Properties
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="#contact" class="btn btn--outline-white">Book Consultation</a>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="hero__scroll" aria-label="Scroll to explore">
+      <span class="hero__scroll-text">SCROLL</span>
+      <div class="hero__scroll-line" aria-hidden="true">
+        <div class="hero__scroll-dot"></div>
+      </div>
+    </div>
+
+    <!-- Stats floating bar -->
+    <div class="hero__stats reveal-up" style="transition-delay: 0.8s;" aria-label="Agent statistics">
+      <div class="hero__stat">
+        <span class="hero__stat-num">$1.2B+</span>
+        <span class="hero__stat-label">Total Sales</span>
+      </div>
+      <div class="hero__stat-divider" aria-hidden="true"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">847</span>
+        <span class="hero__stat-label">Homes Sold</span>
+      </div>
+      <div class="hero__stat-divider" aria-hidden="true"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">14 Yrs</span>
+        <span class="hero__stat-label">Experience</span>
+      </div>
+      <div class="hero__stat-divider" aria-hidden="true"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">98%</span>
+        <span class="hero__stat-label">Satisfaction</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-content">
+        <span>BEVERLY HILLS</span>
+        <span class="marquee-dot">◆</span>
+        <span>BEL AIR</span>
+        <span class="marquee-dot">◆</span>
+        <span>MALIBU</span>
+        <span class="marquee-dot">◆</span>
+        <span>PACIFIC PALISADES</span>
+        <span class="marquee-dot">◆</span>
+        <span>BRENTWOOD</span>
+        <span class="marquee-dot">◆</span>
+        <span>HOLMBY HILLS</span>
+        <span class="marquee-dot">◆</span>
+        <span>SUNSET STRIP</span>
+        <span class="marquee-dot">◆</span>
+        <span>CALABASAS</span>
+        <span class="marquee-dot">◆</span>
+        <span>WEST HOLLYWOOD</span>
+        <span class="marquee-dot">◆</span>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-content" aria-hidden="true">
+        <span>BEVERLY HILLS</span>
+        <span class="marquee-dot">◆</span>
+        <span>BEL AIR</span>
+        <span class="marquee-dot">◆</span>
+        <span>MALIBU</span>
+        <span class="marquee-dot">◆</span>
+        <span>PACIFIC PALISADES</span>
+        <span class="marquee-dot">◆</span>
+        <span>BRENTWOOD</span>
+        <span class="marquee-dot">◆</span>
+        <span>HOLMBY HILLS</span>
+        <span class="marquee-dot">◆</span>
+        <span>SUNSET STRIP</span>
+        <span class="marquee-dot">◆</span>
+        <span>CALABASAS</span>
+        <span class="marquee-dot">◆</span>
+        <span>WEST HOLLYWOOD</span>
+        <span class="marquee-dot">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FEATURED LISTINGS
+  ══════════════════════════════════════════ -->
+  <section class="listings" id="properties" aria-labelledby="listingsTitle">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="section-header reveal-up">
+        <span class="eyebrow">Featured Properties</span>
+        <h2 class="section-title" id="listingsTitle">
+          Extraordinary Homes<br>
+          <em>Await Discovery</em>
+        </h2>
+        <p class="section-desc">
+          Each home in our portfolio is hand-selected for its architectural merit,
+          location prestige, and exceptional lifestyle offering.
+        </p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar reveal-up" role="group" aria-label="Filter properties">
+        <button class="filter-btn filter-btn--active" data-filter="all">All Properties</button>
+        <button class="filter-btn" data-filter="beverly-hills">Beverly Hills</button>
+        <button class="filter-btn" data-filter="malibu">Malibu</button>
+        <button class="filter-btn" data-filter="bel-air">Bel Air</button>
+        <button class="filter-btn" data-filter="pacific-palisades">Pacific Palisades</button>
+      </div>
+
+      <!-- Listings Grid -->
+      <div class="listings-grid" id="listingsGrid" role="list">
+
+        <!-- Property 1: Modern Luxury -->
+        <article class="property-card" data-category="beverly-hills" data-id="1" role="listitem">
+          <div class="property-card__media" data-cursor="VIEW">
+            <img src="modern_luxury_front.png" alt="Modern Luxury Estate exterior at 12847 Vista Del Mar Drive" class="property-card__img" loading="lazy" />
+            <div class="property-card__overlay">
+              <span class="property-card__view">View Property <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="property-card__badge">For Sale</div>
+            <div class="property-card__num" aria-hidden="true">01</div>
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__top">
+              <span class="property-card__neighborhood">Beverly Hills, CA</span>
+              <span class="property-card__price">$4,850,000</span>
+            </div>
+            <h3 class="property-card__title">Modern Luxury Estate</h3>
+            <p class="property-card__address">12847 Vista Del Mar Drive</p>
+            <div class="property-card__specs" aria-label="Property specifications">
+              <span><i class="fas fa-bed" aria-hidden="true"></i> 5 Beds</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-bath" aria-hidden="true"></i> 5.5 Baths</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-ruler-combined" aria-hidden="true"></i> 6,200 sqft</span>
+            </div>
+            <button class="property-card__cta" aria-label="View details for Modern Luxury Estate">
+              View Details
+            </button>
+          </div>
+        </article>
+
+        <!-- Property 2: Mediterranean -->
+        <article class="property-card property-card--tall" data-category="bel-air" data-id="2" role="listitem">
+          <div class="property-card__media" data-cursor="VIEW">
+            <img src="mediterranean_front.png" alt="Mediterranean Villa exterior at 8934 Paloma Court" class="property-card__img" loading="lazy" />
+            <div class="property-card__overlay">
+              <span class="property-card__view">View Property <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="property-card__badge property-card__badge--new">Just Listed</div>
+            <div class="property-card__num" aria-hidden="true">02</div>
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__top">
+              <span class="property-card__neighborhood">Bel Air, CA</span>
+              <span class="property-card__price">$3,750,000</span>
+            </div>
+            <h3 class="property-card__title">Mediterranean Villa</h3>
+            <p class="property-card__address">8934 Paloma Court</p>
+            <div class="property-card__specs" aria-label="Property specifications">
+              <span><i class="fas fa-bed" aria-hidden="true"></i> 4 Beds</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-bath" aria-hidden="true"></i> 4 Baths</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-ruler-combined" aria-hidden="true"></i> 5,100 sqft</span>
+            </div>
+            <button class="property-card__cta" aria-label="View details for Mediterranean Villa">
+              View Details
+            </button>
+          </div>
+        </article>
+
+        <!-- Property 3: Colonial -->
+        <article class="property-card" data-category="pacific-palisades" data-id="3" role="listitem">
+          <div class="property-card__media" data-cursor="VIEW">
+            <img src="colonial_front.png" alt="Colonial Manor exterior at 2301 Ridgewood Estate Drive" class="property-card__img" loading="lazy" />
+            <div class="property-card__overlay">
+              <span class="property-card__view">View Property <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="property-card__badge">For Sale</div>
+            <div class="property-card__num" aria-hidden="true">03</div>
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__top">
+              <span class="property-card__neighborhood">Pacific Palisades, CA</span>
+              <span class="property-card__price">$2,950,000</span>
+            </div>
+            <h3 class="property-card__title">Colonial Manor</h3>
+            <p class="property-card__address">2301 Ridgewood Estate Drive</p>
+            <div class="property-card__specs" aria-label="Property specifications">
+              <span><i class="fas fa-bed" aria-hidden="true"></i> 5 Beds</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-bath" aria-hidden="true"></i> 4 Baths</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-ruler-combined" aria-hidden="true"></i> 4,800 sqft</span>
+            </div>
+            <button class="property-card__cta" aria-label="View details for Colonial Manor">
+              View Details
+            </button>
+          </div>
+        </article>
+
+        <!-- Property 4: Farmhouse -->
+        <article class="property-card" data-category="malibu" data-id="4" role="listitem">
+          <div class="property-card__media" data-cursor="VIEW">
+            <img src="farmhouse_front.png" alt="Farmhouse Estate exterior at 7841 Sunset Ridge Lane" class="property-card__img" loading="lazy" />
+            <div class="property-card__overlay">
+              <span class="property-card__view">View Property <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="property-card__badge property-card__badge--sold">Under Contract</div>
+            <div class="property-card__num" aria-hidden="true">04</div>
+          </div>
+          <div class="property-card__body">
+            <div class="property-card__top">
+              <span class="property-card__neighborhood">Malibu, CA</span>
+              <span class="property-card__price">$2,200,000</span>
+            </div>
+            <h3 class="property-card__title">Farmhouse Estate</h3>
+            <p class="property-card__address">7841 Sunset Ridge Lane</p>
+            <div class="property-card__specs" aria-label="Property specifications">
+              <span><i class="fas fa-bed" aria-hidden="true"></i> 4 Beds</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-bath" aria-hidden="true"></i> 3 Baths</span>
+              <span class="spec-dot" aria-hidden="true">·</span>
+              <span><i class="fas fa-ruler-combined" aria-hidden="true"></i> 3,900 sqft</span>
+            </div>
+            <button class="property-card__cta" aria-label="View details for Farmhouse Estate">
+              View Details
+            </button>
+          </div>
+        </article>
+
+      </div><!-- /listings-grid -->
+
+      <div class="listings-footer reveal-up">
+        <p class="listings-footer__text">Showing 4 of 47 available properties</p>
+        <a href="#contact" class="btn btn--outline-dark">
+          Request Full Portfolio
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       AGENT BIO
+  ══════════════════════════════════════════ -->
+  <section class="agent" id="about" aria-labelledby="agentTitle">
+    <div class="agent__container">
+
+      <!-- Left: Media -->
+      <div class="agent__media reveal-left">
+        <div class="agent__img-wrap">
+          <img src="modern_luxury_living_room.png" alt="Luxury living room showcasing Victoria Lane's portfolio quality" class="agent__img" loading="lazy" />
+          <div class="agent__img-accent" aria-hidden="true"></div>
+        </div>
+        <div class="agent__award" aria-label="Award: Top 1% Nationwide">
+          <span class="agent__award-num">Top</span>
+          <span class="agent__award-label">1%<br>Nationwide</span>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="agent__content reveal-right">
+        <span class="eyebrow">Meet Your Agent</span>
+        <h2 class="agent__name" id="agentTitle">Victoria Lane</h2>
+        <div class="agent__divider" aria-hidden="true"></div>
+        <p class="agent__title">Principal Broker · Luxury Specialist</p>
+        <p class="agent__bio">
+          With over 14 years navigating Los Angeles' most prestigious neighborhoods,
+          Victoria Lane has built an unrivaled reputation for discretion, market mastery,
+          and results that consistently exceed expectations.
+        </p>
+        <p class="agent__bio">
+          From architectural showpieces in the Hollywood Hills to oceanfront retreats
+          along the Pacific Coast Highway, Victoria brings an artist's eye and a
+          strategist's mind to every transaction.
+        </p>
+
+        <!-- Credentials -->
+        <ul class="agent__credentials" role="list">
+          <li class="agent__cred">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            Certified Luxury Home Marketing Specialist (CLHMS)
+          </li>
+          <li class="agent__cred">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            Institute for Luxury Home Marketing — Guild Member
+          </li>
+          <li class="agent__cred">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            California DRE License #01927845
+          </li>
+        </ul>
+
+        <!-- Stats row -->
+        <div class="agent__stats" aria-label="Victoria Lane's career statistics">
+          <div class="agent__stat">
+            <span class="agent__stat-num" data-target="847">0</span>
+            <span class="agent__stat-label">Homes Sold</span>
+          </div>
+          <div class="agent__stat">
+            <span class="agent__stat-num" data-target="14">0</span>
+            <span class="agent__stat-label">Years Active</span>
+          </div>
+          <div class="agent__stat">
+            <span class="agent__stat-num" data-prefix="$" data-suffix="B+" data-target="1.2" data-decimal="1">0</span>
+            <span class="agent__stat-label">Sales Volume</span>
+          </div>
+        </div>
+
+        <div class="agent__actions">
+          <a href="#contact" class="btn btn--gold">Schedule a Meeting</a>
+          <a href="tel:+13105550190" class="agent__phone">
+            <i class="fas fa-phone" aria-hidden="true"></i> (310) 555-0190
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════════ -->
+  <section class="services" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <div class="section-header section-header--center reveal-up">
+        <span class="eyebrow">What We Offer</span>
+        <h2 class="section-title" id="servicesTitle">
+          A Full Spectrum of<br>
+          <em>Luxury Service</em>
+        </h2>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal-up" style="--delay: 0s;">
+          <div class="service-card__icon" aria-hidden="true">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="service-card__num" aria-hidden="true">01</div>
+          <h3 class="service-card__title">Buying</h3>
+          <p class="service-card__desc">
+            Discover homes that align with your vision. We leverage exclusive off-market
+            access, deep neighborhood knowledge, and expert negotiation to secure your
+            ideal property at the best possible terms.
+          </p>
+          <ul class="service-card__features" role="list">
+            <li>Off-market access</li>
+            <li>Concierge property tours</li>
+            <li>Expert offer strategy</li>
+            <li>End-to-end transaction management</li>
+          </ul>
+          <a href="#contact" class="service-card__link">
+            Start Your Search <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="service-card service-card--featured reveal-up" style="--delay: 0.15s;">
+          <div class="service-card__icon" aria-hidden="true">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="service-card__num" aria-hidden="true">02</div>
+          <h3 class="service-card__title">Selling</h3>
+          <p class="service-card__desc">
+            Your home deserves a world-class presentation. From professional
+            photography and staging to targeted global marketing campaigns, we
+            position your property to attract the most qualified buyers.
+          </p>
+          <ul class="service-card__features" role="list">
+            <li>Bespoke marketing campaigns</li>
+            <li>Professional staging & photography</li>
+            <li>Global buyer network</li>
+            <li>Precision pricing strategy</li>
+          </ul>
+          <a href="#contact" class="service-card__link">
+            Get a Valuation <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="service-card reveal-up" style="--delay: 0.3s;">
+          <div class="service-card__icon" aria-hidden="true">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="service-card__num" aria-hidden="true">03</div>
+          <h3 class="service-card__title">Investing</h3>
+          <p class="service-card__desc">
+            Build lasting wealth through strategic real estate acquisitions. We
+            provide market analysis, investment modeling, and access to premium
+            development opportunities across Los Angeles.
+          </p>
+          <ul class="service-card__features" role="list">
+            <li>ROI analysis & projections</li>
+            <li>Development opportunities</li>
+            <li>Portfolio diversification</li>
+            <li>1031 exchange guidance</li>
+          </ul>
+          <a href="#contact" class="service-card__link">
+            Explore Opportunities <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       STATS BAR
+  ══════════════════════════════════════════ -->
+  <section class="stats" aria-label="Victoria Lane career statistics">
+    <div class="stats__bg" style="background-image: url('mediterranean_great_room.png');" aria-hidden="true"></div>
+    <div class="stats__overlay" aria-hidden="true"></div>
+    <div class="container stats__grid">
+
+      <div class="stats__item reveal-up" style="--delay: 0s;">
+        <span class="stats__num" data-target="1.2" data-prefix="$" data-suffix="B+" data-decimal="1">$0</span>
+        <span class="stats__label">Total Sales Volume</span>
+      </div>
+
+      <div class="stats__divider" aria-hidden="true"></div>
+
+      <div class="stats__item reveal-up" style="--delay: 0.1s;">
+        <span class="stats__num" data-target="847" data-suffix="+">0</span>
+        <span class="stats__label">Homes Sold</span>
+      </div>
+
+      <div class="stats__divider" aria-hidden="true"></div>
+
+      <div class="stats__item reveal-up" style="--delay: 0.2s;">
+        <span class="stats__num" data-target="14" data-suffix=" Yrs">0</span>
+        <span class="stats__label">Industry Experience</span>
+      </div>
+
+      <div class="stats__divider" aria-hidden="true"></div>
+
+      <div class="stats__item reveal-up" style="--delay: 0.3s;">
+        <span class="stats__num" data-target="98" data-suffix="%">0</span>
+        <span class="stats__label">Client Satisfaction</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials" aria-labelledby="testimonialsTitle">
+    <div class="container">
+      <div class="section-header section-header--center reveal-up">
+        <span class="eyebrow">Client Stories</span>
+        <h2 class="section-title" id="testimonialsTitle">
+          Words From Those Who<br>
+          <em>Trust Us Most</em>
+        </h2>
+      </div>
+
+      <div class="testimonials-track" id="testimonialsTrack" role="list" aria-label="Client testimonials">
+
+        <div class="testimonial-card reveal-up" style="--delay: 0s;" role="listitem">
+          <div class="testimonial-card__quote" aria-hidden="true">"</div>
+          <p class="testimonial-card__text">
+            Victoria sold our Bel Air home for $420,000 above asking in just 9 days on market.
+            Her strategic approach to pricing and marketing was masterful. We couldn't have
+            imagined a more seamless, profitable experience.
+          </p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" aria-hidden="true">JM</div>
+            <div>
+              <span class="testimonial-card__name">James & Sarah Mitchell</span>
+              <span class="testimonial-card__location">Bel Air, CA</span>
+            </div>
+          </div>
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars" role="img">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal-up" style="--delay: 0.15s;" role="listitem">
+          <div class="testimonial-card__quote" aria-hidden="true">"</div>
+          <p class="testimonial-card__text">
+            Working with Victoria was the most seamless real estate experience I've ever had.
+            Her access to off-market properties in Beverly Hills was invaluable. We found our
+            dream home before it ever went public — exactly what we needed.
+          </p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" aria-hidden="true">MC</div>
+            <div>
+              <span class="testimonial-card__name">Dr. Michael Chen</span>
+              <span class="testimonial-card__location">Beverly Hills, CA</span>
+            </div>
+          </div>
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars" role="img">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal-up" style="--delay: 0.3s;" role="listitem">
+          <div class="testimonial-card__quote" aria-hidden="true">"</div>
+          <p class="testimonial-card__text">
+            Victoria's market insight and negotiating skills are truly unmatched.
+            She guided us through a complex multi-offer situation on our Malibu property
+            and we came out with terms that exceeded our most optimistic expectations.
+          </p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" aria-hidden="true">AW</div>
+            <div>
+              <span class="testimonial-card__name">Alexandra & Thomas Wright</span>
+              <span class="testimonial-card__location">Malibu, CA</span>
+            </div>
+          </div>
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars" role="img">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <i class="fas fa-star" aria-hidden="true"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Testimonial Navigation -->
+      <div class="testimonials-nav reveal-up">
+        <button class="testimonials-nav__btn" id="testPrev" aria-label="Previous testimonial">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div class="testimonials-dots" id="testDots" role="tablist" aria-label="Testimonial navigation">
+          <button class="testimonials-dot testimonials-dot--active" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
+          <button class="testimonials-dot" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+          <button class="testimonials-dot" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
+        </div>
+        <button class="testimonials-nav__btn" id="testNext" aria-label="Next testimonial">
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CTA BANNER
+  ══════════════════════════════════════════ -->
+  <section class="cta-banner" aria-labelledby="ctaTitle">
+    <div class="cta-banner__bg" style="background-image: url('colonial_living_room.png');" aria-hidden="true"></div>
+    <div class="cta-banner__overlay" aria-hidden="true"></div>
+    <div class="container cta-banner__content reveal-up">
+      <span class="eyebrow eyebrow--light">Ready to Begin?</span>
+      <h2 class="cta-banner__title" id="ctaTitle">
+        Your Next Chapter<br>
+        <em>Starts Here</em>
+      </h2>
+      <p class="cta-banner__desc">
+        Whether you're buying, selling, or exploring investment opportunities,
+        Victoria Lane is ready to guide you with expertise, care, and an
+        unwavering commitment to extraordinary results.
+      </p>
+      <div class="cta-banner__actions">
+        <a href="#contact" class="btn btn--gold">Schedule a Consultation</a>
+        <a href="tel:+13105550190" class="btn btn--outline-white">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i> Call Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="container contact__grid">
+
+      <!-- Left: Info -->
+      <div class="contact__info reveal-left">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 class="section-title" id="contactTitle">
+          Let's Start a<br>
+          <em>Conversation</em>
+        </h2>
+        <p class="contact__desc">
+          Reach out and discover how Victoria Lane can help you achieve
+          your real estate goals with unmatched expertise and personalized service.
+        </p>
+
+        <div class="contact__details">
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div>
+              <span class="contact__detail-label">Direct Line</span>
+              <a href="tel:+13105550190" class="contact__detail-value">(310) 555-0190</a>
+            </div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <span class="contact__detail-label">Email</span>
+              <a href="mailto:victoria@elaraestates.com" class="contact__detail-value">victoria@elaraestates.com</a>
+            </div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <span class="contact__detail-label">Office</span>
+              <span class="contact__detail-value">9876 Wilshire Blvd, Suite 400<br>Beverly Hills, CA 90210</span>
+            </div>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon" aria-hidden="true">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <span class="contact__detail-label">Availability</span>
+              <span class="contact__detail-value">Mon – Sat: 8am – 7pm<br>Sunday by appointment</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="contact__social" aria-label="Social media links">
+          <a href="#" class="contact__social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" class="contact__social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="#" class="contact__social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact__form-wrap reveal-right">
+        <form class="contact__form" id="contactForm" novalidate aria-label="Contact form">
+          <div class="form-group">
+            <label class="form-label" for="contactName">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="contactName" name="name" class="form-input" placeholder="Your full name" required autocomplete="name" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contactEmail">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="contactEmail" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactPhone">Phone</label>
+              <input type="tel" id="contactPhone" name="phone" class="form-input" placeholder="(310) 000-0000" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactInterest">I'm Interested In</label>
+            <select id="contactInterest" name="interest" class="form-input form-select">
+              <option value="" disabled selected>Select an option</option>
+              <option value="buying">Buying a Property</option>
+              <option value="selling">Selling a Property</option>
+              <option value="investing">Investment Opportunities</option>
+              <option value="valuation">Home Valuation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactBudget">Budget Range</label>
+            <select id="contactBudget" name="budget" class="form-input form-select">
+              <option value="" disabled selected>Select a range</option>
+              <option value="1-2m">$1M – $2M</option>
+              <option value="2-4m">$2M – $4M</option>
+              <option value="4-7m">$4M – $7M</option>
+              <option value="7m+">$7M+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" class="form-input form-textarea" placeholder="Tell me about your goals..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold btn--full" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-loading" aria-hidden="true"><i class="fas fa-circle-notch fa-spin"></i></span>
+          </button>
+          <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            <p>Thank you! We'll be in touch within 24 hours.</p>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__top">
+      <div class="container footer__grid">
+
+        <!-- Brand -->
+        <div class="footer__brand">
+          <div class="footer__logo">ELARA</div>
+          <p class="footer__tagline">Luxury Real Estate</p>
+          <p class="footer__bio">
+            Victoria Lane brings unparalleled expertise, access, and dedication
+            to every client relationship in Los Angeles' premier luxury market.
+          </p>
+          <div class="footer__social" aria-label="Follow us on social media">
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="footer__social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer__col">
+          <h3 class="footer__col-title">Navigation</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="#home" class="footer__link">Home</a></li>
+            <li><a href="#properties" class="footer__link">Properties</a></li>
+            <li><a href="#about" class="footer__link">About Victoria</a></li>
+            <li><a href="#services" class="footer__link">Services</a></li>
+            <li><a href="#testimonials" class="footer__link">Testimonials</a></li>
+            <li><a href="#contact" class="footer__link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Neighborhoods -->
+        <div class="footer__col">
+          <h3 class="footer__col-title">Neighborhoods</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="#properties" class="footer__link">Beverly Hills</a></li>
+            <li><a href="#properties" class="footer__link">Bel Air</a></li>
+            <li><a href="#properties" class="footer__link">Malibu</a></li>
+            <li><a href="#properties" class="footer__link">Pacific Palisades</a></li>
+            <li><a href="#properties" class="footer__link">Brentwood</a></li>
+            <li><a href="#properties" class="footer__link">Holmby Hills</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer__col">
+          <h3 class="footer__col-title">Contact</h3>
+          <address class="footer__contact" style="font-style:normal;">
+            <div class="footer__contact-item">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span>9876 Wilshire Blvd, Suite 400<br>Beverly Hills, CA 90210</span>
+            </div>
+            <div class="footer__contact-item">
+              <i class="fas fa-phone-alt" aria-hidden="true"></i>
+              <a href="tel:+13105550190">(310) 555-0190</a>
+            </div>
+            <div class="footer__contact-item">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <a href="mailto:victoria@elaraestates.com">victoria@elaraestates.com</a>
+            </div>
+          </address>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p class="footer__copy">
+          &copy; 2025 Elara Real Estate · Victoria Lane · DRE #01927845
+        </p>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="#">Terms of Use</a>
+          <span aria-hidden="true">·</span>
+          <a href="#">Fair Housing</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       PROPERTY MODAL
+  ══════════════════════════════════════════ -->
+  <div class="modal" id="propertyModal" role="dialog" aria-modal="true" aria-label="Property details" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__panel">
+
+      <button class="modal__close" id="modalClose" aria-label="Close property details">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+
+      <!-- Left: Gallery -->
+      <div class="modal__gallery">
+        <div class="modal__main-img-wrap">
+          <img src="" alt="" class="modal__main-img" id="modalMainImg" />
+          <button class="modal__gallery-prev" id="galleryPrev" aria-label="Previous image">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="modal__gallery-next" id="galleryNext" aria-label="Next image">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="modal__thumbnails" id="modalThumbs" role="list" aria-label="Property photos"></div>
+      </div>
+
+      <!-- Right: Details -->
+      <div class="modal__details">
+        <div class="modal__header">
+          <div class="modal__badge" id="modalBadge"></div>
+          <div class="modal__price" id="modalPrice"></div>
+        </div>
+        <h2 class="modal__title" id="modalTitle"></h2>
+        <p class="modal__address" id="modalAddress"></p>
+
+        <div class="modal__specs" id="modalSpecs"></div>
+
+        <div class="modal__divider" aria-hidden="true"></div>
+
+        <p class="modal__desc" id="modalDesc"></p>
+
+        <div class="modal__features" id="modalFeatures"></div>
+
+        <div class="modal__divider" aria-hidden="true"></div>
+
+        <form class="modal__form" id="modalForm" novalidate aria-label="Property inquiry form">
+          <p class="modal__form-title">Schedule a Private Showing</p>
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" class="form-input" placeholder="Your Name" required aria-label="Your name" />
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-input" placeholder="Email Address" required aria-label="Email address" />
+            </div>
+          </div>
+          <input type="tel" class="form-input" placeholder="Phone Number" aria-label="Phone number" />
+          <button type="submit" class="btn btn--gold btn--full" style="margin-top:1rem;">
+            Request a Showing
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── MOBILE STICKY BAR ── -->
+  <div class="mobile-sticky" id="mobileSticky" aria-hidden="true">
+    <a href="tel:+13105550190" class="mobile-sticky__btn mobile-sticky__btn--call">
+      <i class="fas fa-phone-alt" aria-hidden="true"></i> Call
+    </a>
+    <a href="#contact" class="mobile-sticky__btn mobile-sticky__btn--consult">
+      Book Consultation
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
